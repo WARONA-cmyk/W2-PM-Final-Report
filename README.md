@@ -2,26 +2,56 @@
 
 ## Overview
 
-This project documents practical activities completed during Week 2 of the Networkwalks Cybersecurity & Ethical Hacking Program.
+This repository documents practical activities completed during Week 2 of the Networkwalks Cybersecurity & Ethical Hacking Program, covering the first two phases of a penetration test:
+
+- Reconnaissance (Footprinting)
+- Network Scanning
+
+All activities were conducted against authorised targets or personally owned systems for educational purposes.
+
+---
+
+## Project Information
+
+| Item | Details |
+|--------|----------|
+| Program | Networkwalks Cybersecurity & Ethical Hacking |
+| Module | W2-PM-FINAL |
+| Author | Warona Baji |
+| Focus Areas | Footprinting & Network Scanning |
+| Status | Completed |
+
+---
+
+## Full Report
+
+📄 Download the complete report:
+
+[Zenmap_Report.pdf](Zenmap_Report.pdf)
 
 ---
 
 ## Tools Used
 
-- WHOIS
-- WhatWeb
-- Nslookup
-- Curl
-- Wafw00f
-- DNSRecon
-- Zenmap/Nmap
-- ipconfig
+| Tool | Purpose |
+|--------|----------|
+| WHOIS | Domain registration information gathering |
+| WhatWeb | Web technology fingerprinting |
+| Nslookup | DNS resolution |
+| Curl | HTTP header analysis |
+| Wafw00f | Web Application Firewall detection |
+| DNSRecon | DNS enumeration |
+| Zenmap / Nmap | Network discovery and host scanning |
+| ipconfig | Local network identification |
+| tee | Output logging |
 
 ---
 
-# Phase 1 - Footprinting & Reconnaissance
+# Phase 1: Footprinting & Reconnaissance
 
-Target: **networkwalks.com**
+**Target:** `networkwalks.com`
+
+The objective of this phase was to collect publicly available information about the target domain and identify technologies, DNS infrastructure, and security controls.
 
 ---
 
@@ -35,14 +65,14 @@ whois networkwalks.com
 
 ### Findings
 
-- Domain registration details
-- Nameservers
-- Domain dates
-- DNSSEC status
+- Domain registration details identified
+- Registrar information collected
+- Nameservers discovered
+- DNSSEC status reviewed
 
 ### Evidence
 
-![WHOIS Output](images/whois-output.png)
+![WHOIS Output](whois.png)
 
 ---
 
@@ -56,14 +86,14 @@ whatweb networkwalks.com
 
 ### Findings
 
-- WordPress detected
-- Apache web server
-- WordPress Download Manager plugin
-- Google Tag Manager
+- WordPress CMS detected
+- Apache web server identified
+- Plugin information disclosed
+- Frontend technologies enumerated
 
 ### Evidence
 
-![WhatWeb Output](images/whatweb-output.png)
+![WhatWeb Output](whatweb.png)
 
 ---
 
@@ -77,12 +107,13 @@ nslookup networkwalks.com
 
 ### Findings
 
-- DNS resolution successful
-- Public IP address identified
+- Domain successfully resolved
+- IP address identified
+- DNS responses validated
 
 ### Evidence
 
-![Nslookup Output](images/nslookup-output.png)
+![Nslookup Output](nslookup.png)
 
 ---
 
@@ -96,13 +127,13 @@ curl -I https://networkwalks.com
 
 ### Findings
 
-- HTTP response headers
-- REST API references
-- Security-related headers
+- HTTP response headers analysed
+- WordPress REST API references discovered
+- Security-related headers reviewed
 
 ### Evidence
 
-![Curl Headers](images/curl-headers.png)
+![Curl HTTP Headers](curl.png)
 
 ---
 
@@ -116,11 +147,12 @@ wafw00f networkwalks.com
 
 ### Findings
 
-- ModSecurity WAF identified
+- ModSecurity (SpiderLabs) WAF detected
+- Security controls identified
 
 ### Evidence
 
-![Wafw00f Output](images/wafw00f-output.png)
+![Wafw00f Output](wafw00f.png)
 
 ---
 
@@ -134,31 +166,39 @@ dnsrecon -d networkwalks.com
 
 ### Findings
 
-- SOA records
-- MX records
-- SPF records
-- SRV records
-- Nameserver information
+- SOA records identified
+- NS records enumerated
+- MX records discovered
+- SPF information collected
+- Additional DNS records analysed
 
 ### Evidence
 
-![DNSRecon Output](images/dnsrecon-output.png)
+![DNSRecon Output](dnsrecon.png)
 
 ---
 
-# Phase 2 - Network Scanning
+# Phase 2: Network Scanning
 
-## Local Network Discovery
+The objective of this phase was to identify active hosts on a locally owned network and visualise network topology.
 
-### Network Configuration
+---
+
+## Local Network Configuration
+
+### Command
 
 ```bash
 ipconfig
 ```
 
-- IPv4 Address (redacted)
-- Subnet Mask (redacted)
-- Default Gateway (redacted)
+### Information Gathered
+
+- IPv4 Address
+- Subnet Mask
+- Default Gateway
+
+> Private network information has been redacted before publication.
 
 ---
 
@@ -170,83 +210,98 @@ ipconfig
 nmap -sn <target>/24
 ```
 
-### Findings
+### Results
 
-- 256 hosts scanned
+- 256 IP addresses scanned
 - 5 hosts discovered
-- Host discovery only
-- No port enumeration performed
+- Host discovery completed successfully
+- No port enumeration was performed
 
 ### Evidence
 
-![Zenmap Results](images/zenmap-results.png)
+![Zenmap Scan Results](zenmap_results.png)
 
 ---
 
 ## Network Topology
 
-Topology exported from Zenmap after host discovery.
+The network topology was exported using Zenmap and provides a visual representation of discovered hosts within the local network.
 
 ### Evidence
 
-![Zenmap Topology](images/zenmap-topology.png)
+![Zenmap Topology](zenmap_topology.png)
 
 ---
 
 # Key Findings
 
+## Reconnaissance
+
 - WordPress CMS identified
-- ModSecurity WAF present
-- DNS infrastructure exposed
-- DNS version information disclosed
-- Multiple hosts discovered on local network
+- Apache web server detected
+- DNS infrastructure enumerated
+- HTTP response headers analysed
+- ModSecurity WAF identified
+
+## Network Scanning
+
+- Five active hosts discovered
+- Local network successfully mapped
+- Network topology generated
+- Device discovery completed
 
 ---
 
 # Risk Analysis
 
-| Finding | Risk |
-|----------|----------|
-| Technology fingerprinting ||
+| Finding | Risk Level |
+|----------|-----------|
+| Web technology information exposed | Medium |
+| DNS infrastructure exposure | Medium |
+| HTTP information disclosure | Low |
+| WAF identification | Low |
+| Server IP disclosure | Low |
+| Multiple live hosts identified and do not represent confirmed vulnerabilities.
 
 ---
 
 # Recommendations
 
-1. Minimise technology disclosure.
-2. Keep software updated.
-3. Review exposed HTTP headers.
-4. Audit DNS records regularly.
-5. Restrict unnecessary DNS information leakage.
-6. Strengthen SPF policies.
-7. Tune and monitor the WAF.
-8. Scan internal networks regularly.
-9. Investigate unknown hosts.
-10. Maintain network documentation.
+1. Reduce unnecessary technology disclosure.
+2. Keep web applications and plugins updated.
+3. Review HTTP response headers regularly.
+4. Audit DNS records periodically.
+5. Restrict unnecessary infrastructure information exposure.
+6. Strengthen SPF configuration.
+7. Maintain and monitor WAF configurations.
+8. Perform regular internal network scanning.
+9. Investigate unknown devices.
+10. Maintain accurate network documentation.
 
 ---
 
 # Skills Demonstrated
 
-- OSINT
+- Open Source Intelligence (OSINT)
 - Footprinting
 - DNS Enumeration
 - Web Technology Fingerprinting
 - HTTP Analysis
 - WAF Detection
-- Network Scanning
+- Network Discovery
 - Zenmap
 - Nmap
 - Risk Assessment
-- Technical Reporting
+- Technical Documentation
+- Security Reporting
 
 ---
 
 # Disclaimer
 
-All activities were conducted only against systems owned by me or systems where written permission was granted.
+This project was conducted strictly within an authorised scope for educational and cybersecurity training purposes.
 
-This project is intended strictly for educational and ethical cybersecurity purposes.
+No exploitation activities were performed. All testing was conducted against systems owned by the author or systems for which permission had been granted.
 
 ---
 
@@ -254,4 +309,6 @@ This project is intended strictly for educational and ethical cybersecurity purp
 
 **Warona Baji**
 
-Cybersecurity Student | B084 Networkwalks
+Cybersecurity & Ethical Hacking Student
+
+Networkwalks Program - Week 2
